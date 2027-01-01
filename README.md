@@ -1,5 +1,10 @@
 # Achilles · Anatomica
 
+**[Open the live demo ↗](https://tretaynmu-art.github.io/achilles/)** · [Portfolio](https://tretaynmu-art.github.io/)
+
+[![Rotate the 3D ankle model](https://tretaynmu-art.github.io/achilles.gif)](https://tretaynmu-art.github.io/achilles/)
+
+
 An interactive ankle anatomy atlas built with TypeScript, React and Three.js. Explore how the ligaments sit around the bones, then inspect the same region in cross section.
 
 <p align="center"><img width="23%" alt="Bone" src="bone.webp"> <img width="23%" alt="Ligament" src="ligament.webp"> <img width="23%" alt="Muscle" src="muscle.webp"> <img width="23%" alt="Vessel" src="vessel.webp"> </p>
