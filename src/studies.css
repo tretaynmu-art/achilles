@@ -1,0 +1,54 @@
+.studies{position:fixed;inset:0;z-index:20;background:#0a111c;display:flex;flex-direction:column;overflow:auto;--border:1px solid #27394b}
+.studyBar,.studyActions,.studySide button,.planes,.scrubber,.windowControls{display:flex;align-items:center;gap:12px}
+.studyBar{font-size:18px;font-weight:750;background:#0e1722;border-bottom:var(--border);padding:16px 24px}
+.studyBar>svg,.studySide p svg,.emptyScan>svg{color:var(--accent)}
+.studyBar button{margin-left:auto;width:36px;height:36px}
+.studyGrid{flex:1;display:grid;grid-template-columns:clamp(245px,24vw,326px) minmax(0,1fr);min-height:0}
+.studySide{padding:26px 18px;background:#101925;border-right:var(--border);overflow:auto}
+.studySide small{padding-left:9px}
+.studySide button,.studyActions button,.studyActions select,.planes button,.windowControls button{font-size:13px;font-weight:650;border:1px solid #2a394b;padding:10px;background:#182536;border-radius:9px}
+.studySide button{width:100%;justify-content:flex-start;gap:10px;margin:9px 0;padding:15px 11px;text-align:left;background:#121e2c}
+.studySide b{font-size:11px;width:42px;text-align:center;padding:4px 0;color:#a6bad1;border-radius:6px;background:#253750}
+.studySide button:hover,.studies button[aria-pressed=true],.studyActions button:first-child{color:var(--accent);border-color:#2a807a;background:#133337}
+.studySide button[aria-pressed=true] b{color:#0a2023;background:var(--accent)}
+.studySide .local{margin-top:22px}
+.studySide p{font-size:12px;margin:14px 8px}.studySide p svg{width:14px;height:14px;vertical-align:middle;margin-right:6px}
+.studyBody,.viewer{display:flex;flex-direction:column;min-width:0;gap:13px}
+.studyBody{overflow:auto;padding:clamp(16px,3vw,42px);background:radial-gradient(ellipse at 50% 35%,#152a3a,transparent 70%)}
+.studyBody h2,.studyBody p{margin:0;max-width:85ch}
+.studyBody a{font-size:12px}
+.studyPhoto,.scanImage,.emptyScan{min-height:210px;flex:1;background:#030609;border:var(--border);border-radius:14px;display:grid;place-items:center;overflow:hidden;position:relative}
+.studyPhoto img{position:absolute;width:100%;height:100%;object-fit:contain}
+.photoTitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.photoTitle button,.pickFiles{border:1px solid #2a807a;padding:9px 11px;background:#133337;border-radius:9px;font-size:12px;color:var(--accent)}
+.studyPhoto.big{display:block;overflow:auto}
+.studyPhoto.big img{position:static;width:max(160%,875px);height:auto;min-height:100%}
+.pickFiles{display:inline-flex;position:relative;align-items:center;gap:6px;overflow:hidden}
+.pickFiles:focus-within{outline:2px solid var(--accent)}
+.pickFiles input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.studyActions,.planes{flex-wrap:wrap;gap:8px}
+.studyActions select{max-width:100%}
+.studyBody [role=alert]{color:#ffb889}
+.emptyScan{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:18px;padding:25px;min-height:360px;overflow:visible;background:#0f1b28}
+.emptyScan p{max-width:56ch}
+.viewer{flex:1;min-height:430px}
+.scanImage{container-type:size}
+.scrubber{white-space:nowrap;font-size:12px}
+.viewer input{width:100%;cursor:pointer;margin:8px 0}
+.viewer label{flex:1;font-size:12px;color:#b8cddd}
+.viewer>label{flex:0}
+.viewer p{font-size:12px}
+.volume{position:relative;min-height:200px;flex:1;overflow:hidden;background:#050d16;border-radius:12px}
+.volume canvas{position:absolute;inset:0}
+@media(max-width:760px){
+  .studyBar{padding:9px 14px;font-size:15px}.studyGrid{display:flex;flex-direction:column}
+  .studySide{display:flex;flex-shrink:0;gap:6px;flex-wrap:wrap;padding:10px;border-bottom:var(--border)}
+  .studySide p,.studySide small{display:none}.examples{display:contents}
+  .studySide button{width:auto;flex:1;justify-content:center;text-align:center;gap:4px;padding:8px 4px;margin:0;font-size:0}
+  .studySide .local{margin:0;font-size:11px;flex:1.75;white-space:nowrap}
+  .studySide b{width:auto;padding:0;background:none!important;color:inherit!important}
+  .studyBody{flex:1;font-size:13px}.studyBody h2{font-size:18px}.studyBody small{font-size:9px}
+  .studyPhoto:not(.big){max-height:85vw}
+  .emptyScan{min-height:420px;padding:15px}.emptyScan:after{content:'Обработка на этом устройстве, без отправки на сервер.';color:var(--accent)}
+  .studyActions button,.studyActions select,.planes button{padding:8px 6px;font-size:11px}
+}

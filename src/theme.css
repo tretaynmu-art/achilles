@@ -1,0 +1,100 @@
+
+/* Warm graphite, soft sage, ivory. Interface only: model and slide pigments stay unchanged. */
+:root{
+  --an-bg:#141815;
+  --an-chrome:#1c211d;
+  --an-panel:#202520;
+  --an-surface:#2d352d;
+  --an-line:#394139;
+  --an-edge:#687364;
+  --an-text:#f6f3e8;
+  --an-muted:#bfc7ba;
+  --an-accent:#c3e4a8;
+  --an-accent-ink:#182215;
+  --an-active:#374931;
+  --an-lilac:#d7c6e7;
+  --an-focus:#f3cd8c;
+  --an-warning-bg:#382e24;
+  --an-warning-text:#f7d8b5;
+  color:var(--an-text);
+  --line:var(--an-line);
+  --ink:var(--an-panel);
+  --accent:var(--an-accent);
+  --muted:var(--an-muted);
+}
+:root body{background:var(--an-bg)}
+:root *{scrollbar-color:var(--an-edge) transparent}
+::selection{background:var(--an-accent);color:var(--an-accent-ink)}
+.app>header{background:linear-gradient(120deg,var(--an-chrome),var(--an-bg));border-color:var(--an-line)}
+.app>header .logo::after{border-color:var(--an-edge);color:var(--an-accent)}
+.app :is(.atlas-menu-trigger,.tour){background:var(--an-surface);border-color:var(--an-edge);color:var(--an-text)}
+.app .atlas-menu-trigger:is(:hover,[aria-expanded=true]),.app .tour:hover{background:var(--an-active);color:var(--an-accent)}
+.app .atlas-current{color:var(--an-muted)}
+.app .atlas-nav{background:var(--an-panel);border-color:var(--an-edge);color:var(--an-text)}
+.app .atlas-nav-caption{color:var(--an-muted)}
+.app .atlas-nav-learn{border-color:var(--an-line);color:var(--an-lilac)}
+.app .atlas-nav button{color:var(--an-text)}
+.app .atlas-nav button svg{color:var(--an-muted)}
+.app .atlas-nav button:is(:hover,[aria-current=page]){background:var(--an-active);color:var(--an-accent)}
+.app .atlas-nav button .atlas-section-mark{color:var(--an-accent)}
+.app .stage:not(.xray){background:radial-gradient(ellipse at 53% 46%,#384137 0,#222b24 41%,#141915 80%)}
+.app .stage:not(.xray):before{background-image:linear-gradient(#ebecd009 1px,transparent 1px),linear-gradient(to right,#ebecd009 1px,transparent 1px)}
+.app :is(p,em,.views,.subtitle,.status,.dock button,.slider span,.foot button,.list button,.line){color:var(--an-muted)}
+.app .search{background:var(--an-bg);border-color:var(--an-edge);color:var(--an-muted)}
+.app .search input,.app .search input::placeholder{color:var(--an-text)}
+.app .search input::placeholder{opacity:.82}
+.app .search:focus-within{border-color:var(--an-focus)}
+.app :is(.layer,hr,.foot button,.copy .line){border-color:var(--an-line)}
+.app :is(.expanded,.details .list button:hover){background:var(--an-surface)}
+.app .row>button:first-child svg:not(.organ),.app .row .icon:not(.on){color:var(--an-muted)}
+.app :is(.subtitle b,.split button,.actions>button:not(.icon)){background:var(--an-surface);border-color:var(--an-edge);color:var(--an-accent)}
+.app :is(.popover,.card,.dock,.toolbar,.lessonOpen,.split){background:var(--an-panel);border-color:var(--an-edge)}
+.app .dock .active{background:var(--an-active);color:var(--an-accent);box-shadow:inset 0 0 0 1px var(--an-edge)}
+.app .toolbar .icon{color:var(--an-text)}
+.app .toolbar .icon:hover,.app :is(.list button,.line):hover{color:var(--an-accent)}
+.app .switch span{background:var(--an-edge)}
+.app .switch span:before{background:var(--an-text)}
+.app .switch[aria-checked=true] span{background:var(--an-accent)}
+.app .switch[aria-checked=true] span:before{background:var(--an-accent-ink)}
+.app .cube button{background:var(--an-surface);color:var(--an-text);border-color:var(--an-edge)}
+.app .cube button:nth-child(2),.app .cube button:hover{color:var(--an-accent);background:var(--an-active);border-color:var(--an-accent)}
+.app .modal,.app .scrim{background:#0d100dcc}
+.app .ankle-lesson{--ls-text:var(--an-text);--ls-muted:var(--an-muted);--ls-line:var(--an-line);--ls-surface:var(--an-surface);--ls-accent:var(--an-accent);--ls-tint:var(--an-active);background:var(--an-panel);scrollbar-color:var(--an-edge) transparent}
+.app .guide-dialog{color:var(--an-text);background:var(--an-panel);border-color:var(--an-edge)}
+.app .guide-dialog::backdrop{background:#10140ed4}
+.app .guide-shell{background:radial-gradient(ellipse at 0 0,#373e32 0,transparent 62%)}
+.app .guide-kicker{color:var(--an-lilac)}
+.app .guide-dialog :is(.guide-close,.guide-switch button,.guide-quiz button,.guide-play,.guide-frames button,.guide-story select){background:var(--an-surface);border-color:var(--an-edge);color:var(--an-text)}
+.app .guide-dialog :is(.guide-model,.guide-story,.guide-road li,.guide-quiz){background:var(--an-panel);border-color:var(--an-line)}
+.app .guide-dialog .guide-caption{background:var(--an-bg);border-color:var(--an-accent)}
+.app .guide-dialog :is(.guide-story label,.guide-player label){color:var(--an-text)}
+.app .guide-dialog :is(.guide-frames span,.guide-road li>span,.guide-quiz [role=status],.guide-sources a){color:var(--an-accent)}
+.app .guide-dialog :is(.guide-disclaimer,.guide-sources span){color:var(--an-muted)}
+.app .guide-sources{border-color:var(--an-line)}
+.app .guide-dialog .guide-alert{background:var(--an-warning-bg);color:var(--an-warning-text);border-color:#b89162}
+.app .guide-dialog .guide-alert p{color:inherit}
+.app .guide-dialog button:is(:hover,[aria-pressed=true],[aria-current=step]){background:var(--an-active);color:var(--an-accent);border-color:var(--an-accent)}
+.app .guide-dialog .guide-primary{background:var(--an-accent);color:var(--an-accent-ink);border-color:var(--an-accent)}
+.app .guide-dialog .guide-primary:hover{background:#d6eac6;color:var(--an-accent-ink)}
+.app .foot-lab{color:var(--an-text)}
+.app .foot-lab :is(.foot-lab-map,.foot-lab-result,.foot-map-view){background:var(--an-panel);border-color:var(--an-edge)}
+.app .foot-lab :is(.foot-map-view-label,.foot-map-legend,.anatomica-micro-note,.foot-single-tissue){color:var(--an-muted)}
+.app .foot-lab :is(.foot-map-legend b,.foot-map-legend-current,.foot-lab-context>p:first-child,.foot-lab-detail strong,.foot-lab-sources a){color:var(--an-accent)}
+.app .foot-lab .foot-map button.foot-map-pin{background:transparent;color:var(--an-text)}
+.app .foot-lab .foot-map button.foot-map-pin>span{background:var(--an-bg);border-color:var(--an-accent);box-shadow:0 0 0 2px #13180ecc}
+.app .foot-lab .foot-map button.foot-map-pin[aria-pressed=true]>span{background:var(--an-accent);color:var(--an-accent-ink);box-shadow:0 0 0 5px #c2dea74a}
+.app .foot-lab :is(.foot-lab-options,.foot-map-actions) button{background:var(--an-surface);border-color:var(--an-edge);color:var(--an-text)}
+.app .foot-lab .foot-lab-options button[aria-pressed=true]{background:var(--an-accent);border-color:var(--an-accent);color:var(--an-accent-ink)}
+.app .foot-lab .foot-plates figure{background:var(--an-bg);border-color:var(--an-line)}
+.app .foot-lab .foot-plates figure h4{color:var(--an-accent)}
+.app .foot-lab .foot-plates figure:nth-child(2) h4{color:var(--an-lilac)}
+.app .foot-lab .foot-lab-detail{background:var(--an-surface);border-color:var(--an-accent)}
+.app .studies{background:var(--an-bg);--border:1px solid var(--an-line)}
+.app .studies :is(.studyBar,.studySide,.emptyScan){background:var(--an-panel)}
+.app .studies .studyBody{background:radial-gradient(ellipse at 50% 35%,#2d382a,transparent 70%)}
+.app .studies :is(.studySide button,.studyActions button,.studyActions select,.planes button,.windowControls button,.photoTitle button,.pickFiles){background:var(--an-surface);border-color:var(--an-edge);color:var(--an-text)}
+.app .studies :is(button[aria-pressed=true],.studyActions button:first-child){background:var(--an-active);color:var(--an-accent);border-color:var(--an-accent)}
+.app .studies .studySide b{color:var(--an-muted);background:var(--an-chrome)}
+.app .studies .studySide button[aria-pressed=true] b{color:var(--an-accent-ink);background:var(--an-accent)}
+.app .studies .studyBody [role=alert]{color:var(--an-warning-text)}
+.app :is(button,input,select,a):focus-visible,.app .foot-lab .foot-map button.foot-map-pin:focus-visible{outline:2px solid var(--an-focus);outline-offset:2px}

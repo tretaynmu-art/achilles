@@ -1,0 +1,207 @@
+/* Учебные панели. Отдельный translate сохраняет центрирование плеера. */
+@keyframes learning-enter {
+  from { opacity: 0; translate: 0 var(--learning-rise, 7px); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.app :is(.studies, .ankle-lesson, .lessonOpen, .split, .micro,
+         .guide-dialog:not(.workshop,.atlas-microscope-dialog,.atlas-manual)) {
+  --learning-shadow: 0 3px 9px #071b2010, 0 14px 36px #071b201c;
+  --learning-enter: learning-enter .26s cubic-bezier(.2,.8,.25,1) backwards;
+  --learning-speed: .17s;
+  color: var(--an-text);
+  accent-color: var(--an-accent);
+  color-scheme: inherit;
+  animation: var(--learning-enter);
+
+  & :is(button, select, .pickFiles) {
+    transition: background-color var(--learning-speed), border-color var(--learning-speed),
+      color var(--learning-speed), box-shadow var(--learning-speed), scale var(--learning-speed);
+  }
+  & :is(button, a, select, input):focus-visible, & .pickFiles:focus-within {
+    outline: 2px solid var(--an-focus);
+    outline-offset: 2px;
+  }
+  & :is(button:enabled, .pickFiles):active { scale: var(--learning-press, .97); }
+  & :is(button, select):disabled { opacity: .48; cursor: default; }
+  & input[type=range] { min-width: 0; cursor: pointer; }
+}
+
+.app .studies {
+  --learning-rise: 0px;
+  background: var(--an-bg);
+  & .studyBar { letter-spacing: -.025em; }
+  & .studyBar button { flex: none; }
+  & .studyBody {
+    background: radial-gradient(ellipse at 50% 0, var(--an-active), transparent 70%);
+    overscroll-behavior: contain;
+  }
+  & .studyBody h2 { font-size: clamp(18px, 2vw, 26px); letter-spacing: -.03em; text-wrap: balance; }
+  & .studyBody a { color: var(--an-accent); text-underline-offset: 3px; }
+  & :is(button, select, .pickFiles) { border-radius: 11px; min-height: 36px; }
+  & .studySide b { flex: none; background: var(--an-panel); border-radius: 7px; }
+  & .studySide button[aria-pressed=true] { box-shadow: inset 0 -3px var(--an-accent); }
+  & .studySide button, & .emptyScan { animation: var(--learning-enter); }
+  & :is(.studyPhoto, .scanImage, .emptyScan) {
+    border-radius: 18px;
+    box-shadow: var(--learning-shadow);
+  }
+  & .studyPhoto { animation: var(--learning-enter); }
+  & .studyBody [role=alert] {
+    padding: 10px 14px;
+    background: var(--an-warning-bg);
+    border-radius: 12px;
+  }
+  & .viewer label { color: var(--an-muted); min-width: 0; }
+  & .scrubber { font-variant-numeric: tabular-nums; gap: 7px; }
+  & .scrubber button { flex: 0 0 36px; background: var(--an-panel); }
+  & .windowControls { flex-wrap: wrap; }
+  & .windowControls label { flex: 1 1 110px; }
+  & .pickFiles { cursor: pointer; font-weight: 700; }
+  & .emptyScan::after { color: var(--an-muted); }
+}
+
+.app .ankle-lesson {
+  & .ls-tabs { background: var(--an-bg); padding: 4px; border-radius: 13px; }
+  & :is(button, select) { border-radius: 10px; }
+  & .ls-block { animation: var(--learning-enter); }
+  & .ls-heading { flex-wrap: wrap; }
+  & .ls-heading h3 { font-weight: 750; }
+  & .ls-scenarios button { padding: 11px; border-radius: 13px; }
+  & .ls-scenarios button::before {
+    border-color: var(--an-edge);
+    transition: background-color var(--learning-speed), box-shadow var(--learning-speed);
+  }
+  & button[aria-pressed=true] {
+    background: var(--an-active);
+    color: var(--an-accent);
+    border-color: var(--an-accent);
+  }
+  & .ls-tabs button[aria-pressed=true] { box-shadow: 0 2px 6px #071b2014; }
+  & .ls-row { flex-wrap: wrap; }
+  & .ls-switch { padding-inline: 6px; }
+  & .ls-switch span { background: var(--an-muted); transition: background-color var(--learning-speed); }
+  & .ls-switch span::before {
+    background: var(--an-panel);
+    transition: transform var(--learning-speed), background-color var(--learning-speed);
+  }
+  & .ls-switch[aria-checked=true] span::before { background: var(--an-accent-ink); }
+  & .ls-track { background: var(--an-line); }
+  & .ls-track i { background: var(--an-text); box-shadow: 0 0 0 1px var(--an-panel); }
+  & .ls-scrub::after { border-color: var(--an-focus); }
+  & .ls-fibers { background: #101925; border-radius: 7px; }
+  & .ls-samples { background: var(--an-surface); border-radius: 12px; }
+  & .ls-samples > div { grid-template-columns: minmax(0, 1fr) min(42%, 105px); }
+  & .ls-note { padding: 10px; background: var(--an-surface); border-radius: 12px; }
+}
+
+.app :is(.lessonOpen, .split, .micro) {
+  background: var(--an-panel);
+  border-color: var(--an-line);
+  border-radius: 16px;
+  box-shadow: 0 5px 25px #040d1938;
+  max-width: calc(100% - 16px);
+  & button { min-height: 32px; color: var(--an-text); }
+  & button[aria-pressed=true] { color: var(--an-accent); background: var(--an-active); }
+}
+.app .lessonOpen button:first-child { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+.app .lessonOpen .transport { width: 34px; height: 34px; }
+.app .micro small { color: var(--an-accent); }
+.app .micro span { color: var(--an-muted); line-height: 1.5; }
+.app .stage:has(.lessonOpen) .stageTitle > div:last-child {
+  background: var(--ui-glass);
+  color: var(--an-text);
+  & .subtitle { color: var(--an-muted); }
+}
+
+.app .guide-dialog:not(.workshop,.atlas-microscope-dialog,.atlas-manual) {
+  border-color: var(--an-line);
+  box-shadow: 0 24px 86px #03101452;
+  &::backdrop { background: #07151b99; backdrop-filter: blur(7px); animation: var(--learning-enter); }
+  & .guide-shell { background: linear-gradient(155deg, var(--an-active), transparent 38%), var(--an-bg); }
+  & .guide-kicker { color: var(--an-accent); }
+  & :is(button, select) { border-radius: 11px; }
+  & :is(.guide-model, .guide-story, .guide-quiz, .guide-road li, .guide-alert) {
+    border-radius: 17px;
+    box-shadow: 0 4px 12px #071b2009;
+    animation: var(--learning-enter);
+  }
+  & .guide-model > svg { background: #111d2c; border-radius: 12px; }
+  & .guide-caption { border-radius: 0 12px 12px 0; padding: 12px; }
+  & .guide-frames button[aria-current=step] { box-shadow: inset 0 -3px var(--an-accent); }
+  & .guide-road li > span {
+    padding: 6px 8px;
+    border-radius: 9px;
+    background: var(--an-active);
+  }
+  & .guide-road li:nth-child(2) { animation-delay: 35ms; }
+  & .guide-road li:nth-child(n+3) { animation-delay: 70ms; }
+  & .guide-quiz [role=group] { flex-wrap: wrap; }
+  & .guide-sources a { text-underline-offset: 3px; overflow-wrap: anywhere; }
+  & .guide-alert { border-color: color-mix(in srgb, var(--an-warning-text) 32%, transparent); }
+}
+
+@media (hover: hover) {
+  .app :is(.studies, .ankle-lesson, .lessonOpen, .split,
+           .guide-dialog:not(.workshop,.atlas-microscope-dialog,.atlas-manual))
+    :is(button:enabled, select:enabled, .pickFiles):hover {
+    background: var(--an-active);
+    color: var(--an-accent);
+    border-color: var(--an-accent);
+    box-shadow: 0 2px 8px #071b2012;
+  }
+}
+
+.app .ankle-lesson .ls-row button.ls-play:enabled,
+.app .lessonOpen button.transport:enabled,
+.app .studies .studyActions .pickFiles,
+.app .guide-dialog:not(.workshop,.atlas-microscope-dialog,.atlas-manual) button.guide-primary {
+  background: var(--an-accent);
+  border-color: var(--an-accent);
+  color: var(--an-accent-ink);
+  &:hover {
+    background: var(--an-accent);
+    color: var(--an-accent-ink);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--an-accent) 20%, transparent);
+  }
+}
+
+@media (max-width: 760px) {
+  .app .studies .studyBody { padding: 14px; gap: 10px; }
+  .app .studies .studySide { border-right: 0; }
+  .app .studies .studySide button { min-height: 40px; }
+  .app .studies .photoTitle { flex-wrap: wrap; }
+  .app .studies .photoTitle h2 { flex: 1 1 150px; }
+  .app .studies .viewer { min-height: 540px; }
+  .app .guide-dialog:not(.workshop,.atlas-microscope-dialog,.atlas-manual) {
+    & .guide-grid { grid-template-columns: minmax(0, 1fr); }
+    & .guide-switch button { flex: 1 1 125px; }
+    & .guide-story { min-width: 0; }
+    & .guide-shell { padding: clamp(10px, 3vw, 18px); }
+    & .guide-primary { width: 100%; }
+  }
+}
+@media (max-width: 480px) {
+  .app .split { gap: 6px; padding: 5px 8px; }
+  .app .lessonOpen { gap: 3px; padding: 5px; }
+  .app .lessonOpen input { width: 17vw; }
+  .app .lessonOpen button:first-child { line-height: 1.2; }
+  .app .studies .scrubber { flex-wrap: wrap; }
+  .app .studies .scrubber input { flex: 1 1 70px; }
+}
+
+/* Общие параметры отключают также анимации вложенных карточек. */
+:root[data-motion=reduce] .app :is(.studies, .ankle-lesson, .lessonOpen, .split, .micro,
+    .guide-dialog:not(.workshop,.atlas-microscope-dialog,.atlas-manual)) {
+  --learning-enter: none;
+  --learning-speed: 0s;
+  --learning-press: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app :is(.studies, .ankle-lesson, .lessonOpen, .split, .micro,
+      .guide-dialog:not(.workshop,.atlas-microscope-dialog,.atlas-manual)) {
+    --learning-enter: none;
+    --learning-speed: 0s;
+    --learning-press: 1;
+  }
+}

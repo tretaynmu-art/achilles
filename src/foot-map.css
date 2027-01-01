@@ -1,0 +1,18 @@
+.foot-map{min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px}
+.foot-map-view{min-width:0;border:1px solid #375367;border-radius:13px;padding:8px 8px 9px;background:#102234}
+.foot-map-view-label{color:#b4d7df;font-size:.81rem;font-weight:750;margin:0 2px 3px}
+.foot-map-diagram{position:relative;isolation:isolate;width:100%;aspect-ratio:320/144}
+.foot-map-diagram>svg{display:block;width:100%;height:auto}
+.foot-map button.foot-map-pin{position:absolute;top:var(--pin-y);left:var(--pin-x);transform:translate(-50%,-50%);z-index:1;display:grid;place-items:center;min-width:44px;min-height:44px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:#e5feff;font:700 .88rem/1 system-ui}
+.foot-map button.foot-map-pin>span{display:grid;place-items:center;width:25px;height:25px;border:1px solid #a1e2e1;border-radius:50%;background:#102839;color:inherit;box-shadow:0 0 0 2px #09202f80;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+.foot-map button.foot-map-pin:is(:focus-visible,[aria-pressed=true]){z-index:2}
+.foot-map button.foot-map-pin[aria-pressed=true]>span{background:#a2f5df;color:#10273a;box-shadow:0 0 0 5px #93f5dc45;animation:foot-map-select .32s ease-out}
+.foot-map button.foot-map-pin:hover>span{border-color:white}
+.foot-map button.foot-map-pin:focus-visible{outline:2px solid #f7f9b9;outline-offset:-3px}
+.foot-map-legend{display:flex;flex-wrap:wrap;column-gap:9px;row-gap:2px;list-style:none;padding:0;margin:5px 2px 0;color:#c5d5e0;font-size:.75rem}
+.foot-map-legend label{display:flex;align-items:baseline;gap:4px;line-height:1.55;cursor:pointer}
+.foot-map-legend label:hover{text-decoration:underline}
+.foot-map-legend b{color:#93cbd5;font-variant-numeric:tabular-nums}
+.foot-map-legend .foot-map-legend-current{color:#b3f8e6;font-weight:750}
+@keyframes foot-map-select{from{transform:scale(.82)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.foot-map button.foot-map-pin>span{transition:none}.foot-map button.foot-map-pin[aria-pressed=true]>span{animation:none}}

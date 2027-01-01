@@ -1,0 +1,77 @@
+/* Keep spatial motion short and intentional. The model's own animations are
+   driven by the renderer so changes remain aligned with hit testing. */
+@keyframes ui-arrive{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes ui-rise{from{opacity:0;translate:0 18px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+@keyframes ui-menu{from{opacity:0;translate:0 -8px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+@keyframes ui-aside{from{opacity:.15;translate:-22px 0}to{opacity:1;translate:0 0}}
+@keyframes ui-tools{from{opacity:0;translate:10px 0}to{opacity:1;translate:0 0}}
+@keyframes ui-in{from{opacity:0}to{opacity:1}}
+@keyframes ui-unfold{from{opacity:0;max-height:0}to{opacity:1;max-height:290px}}
+@keyframes ui-model{from{opacity:0;scale:.95;translate:0 8px}to{opacity:1;scale:1;translate:0 0}}
+@keyframes ui-pop{0%{scale:.86;opacity:.5}65%{scale:1.04}100%{scale:1;opacity:1}}
+@keyframes ui-turn{from{rotate:-28deg;scale:.7}to{rotate:0deg;scale:1}}
+@keyframes ui-orbit{to{rotate:360deg}}
+@keyframes ui-answer{from{opacity:.3;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes ui-active{from{scale:.83}to{scale:1}}
+@media(prefers-reduced-motion:no-preference){
+  :root:not([data-motion=reduce])::view-transition-old(root),
+  :root:not([data-motion=reduce])::view-transition-new(root){animation-duration:.32s;animation-timing-function:var(--ease-out)}
+  .app :is(button,input,select,.search,summary,.layer,.switch span){
+    transition:background-color .19s ease,color .19s ease,border-color .2s ease,box-shadow .24s var(--ease-out),scale .19s var(--ease-out),opacity .22s ease
+  }
+  .app button:not(:disabled,.cube button):active{scale:.957}
+  .app :is(.tour,.theme-toggle,.saved-toggle,.icon,.quick-study button,.guide-close,.field-primary,.offline-box button):not(:disabled):hover{scale:1.04}
+  .app>header{animation:ui-in .28s ease-out both}
+  .app>header .logo img{transition:rotate .45s var(--ease-spring)}
+  .app>header .logo:hover img{rotate:-10deg}
+  .app .theme-toggle svg,.app .row .icon svg,.part-bookmark svg{animation:ui-turn .29s var(--ease-spring)}
+  .app .orbit-toggle[aria-pressed=true]:after{
+    content:"";position:absolute;inset:2px;pointer-events:none;border:1.5px dashed var(--an-accent);border-radius:50%;
+    animation:ui-orbit 8s linear infinite
+  }
+  .app .orbit-toggle{position:relative}
+  .app .atlas-nav:not([hidden]),.app .popover{transform-origin:top left;animation:ui-menu .24s var(--ease-out) both}
+  .app .popover{transform-origin:top right}
+  .app .atlas-current,.app .stageTitle>div:last-child,.app .copy,.app .saved-header,.app .field-intro,.app .field-pad,.app .guide-head{animation:ui-arrive .31s var(--ease-out) both}
+  .app :is(.menu-caret,.row>button:first-child svg,.views svg,.graphics summary svg:last-child){transition:transform .28s var(--ease-out)}
+  .app :is(.views,.atlas-menu-trigger)[aria-expanded=true] :is(.menu-caret,svg:last-child){transform:rotate(180deg)}
+  .app .row>button[aria-expanded=true] svg{transform:rotate(90deg)}
+  .app .toolbar{animation:ui-tools .4s .08s var(--ease-out) backwards}
+  .app>main>aside{animation:ui-aside .36s var(--ease-out) both}
+  .app .scrim,.app .guide-dialog[open]::backdrop{animation:ui-in .21s ease both}
+  .app .layer{animation:ui-arrive .32s var(--ease-out) backwards}
+  .app .layer:nth-child(3){animation-delay:24ms}
+  .app .layer:nth-child(4){animation-delay:48ms}
+  .app .layer:nth-child(5){animation-delay:72ms}
+  .app .layer:nth-child(6){animation-delay:96ms}
+  .app .layer:nth-child(7){animation-delay:120ms}
+  .app .layer:nth-child(8){animation-delay:144ms}
+  .app .layer:nth-child(9){animation-delay:168ms}
+  .app .layer:nth-child(10){animation-delay:192ms}
+  .app .layer .organ{transition:scale .3s var(--ease-spring),filter .3s ease,rotate .32s var(--ease-out)}
+  .app .layer .row:hover .organ{scale:1.075;rotate:-4deg}
+  .app .layer .details{animation:ui-unfold .3s var(--ease-out);overflow:clip}
+  .app .list,.app .graphics[open]>:not(summary),.app .card-reference[open]>:not(summary){animation:ui-arrive .24s var(--ease-out) backwards}
+  .app .saved-toggle b,.app .part-bookmark[aria-pressed=true] svg{animation:ui-pop .32s var(--ease-spring)}
+  .app .space.scene-ready canvas:first-child{animation:ui-model .6s var(--ease-out) backwards}
+  .app .space.scene-ready .labels{animation:ui-in .38s .19s ease backwards}
+  .app .dock{animation:ui-arrive .44s .12s var(--ease-out) backwards}
+  .app .dock-highlight{transition:transform .38s var(--ease-spring)}
+  .app .dock button svg{transition:translate .26s var(--ease-out)}
+  .app .dock button:not(.active):hover svg{translate:0 -2px}
+  .app .dock button.active svg{animation:ui-pop .32s var(--ease-spring)}
+  .app .stage .card,.app .explode-controls,.app .quiz-resume,.app .guide-dialog[open]{animation:ui-rise .32s var(--ease-out) backwards}
+  .app .field-pad [role=status],.app .aqNote,.app .aqOptions,.app .aqActions,.app .aqTitle{animation:ui-answer .27s var(--ease-out) both}
+  .app .aqOptions button:enabled:hover{scale:1.008}
+  .app .aqOptions button:disabled svg,.app .aqRight,.app .aqWrong{animation:ui-active .23s var(--ease-spring)}
+  .app .aqTrack i{transition:background .28s}
+  .app .atlas-manual .offline-box{animation:ui-arrive .32s .09s var(--ease-out) backwards}
+  .app :is(.quick-study,.atlas-nav,.actions,.tissue-links,.field-options) button svg{transition:translate .21s var(--ease-spring)}
+  .app :is(.quick-study,.atlas-nav,.actions,.tissue-links,.field-options) button:enabled:hover svg{translate:0 -1px}
+}
+@media(prefers-reduced-motion:reduce){
+  .app *,.app *::before,.app *::after,.app dialog::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+:root[data-motion=reduce] .app *,:root[data-motion=reduce] .app *::before,:root[data-motion=reduce] .app *::after,:root[data-motion=reduce] .app dialog::backdrop{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important
+}

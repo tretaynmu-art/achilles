@@ -1,0 +1,419 @@
+.ankle-lesson {
+  --ls-text: #f0f5fa;
+  --ls-muted: #a9bacd;
+  --ls-line: #2a394b;
+  --ls-surface: #162231;
+  --ls-accent: #42e1d3;
+  --ls-tint: #133538;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3d5267 transparent;
+  overscroll-behavior: contain;
+  padding: 16px 14px 20px;
+  background: #101925;
+  color: var(--ls-text);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  color-scheme: dark;
+}
+
+.ankle-lesson *,
+.ankle-lesson *::before,
+.ankle-lesson *::after {
+  box-sizing: border-box;
+}
+
+.ankle-lesson :is(button, select, input) {
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+  accent-color: var(--ls-accent);
+  touch-action: manipulation;
+}
+
+.ankle-lesson :is(button, select) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 5px;
+  background: var(--ls-surface);
+  box-shadow: none;
+  border: 1px solid var(--ls-line);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.ankle-lesson button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .ankle-lesson button:enabled:hover {
+    border-color: #4b737e;
+    background: #213344;
+  }
+}
+
+.ankle-lesson button[aria-pressed="true"] {
+  background: var(--ls-tint);
+  border-color: #35998f;
+  color: var(--ls-accent);
+}
+
+.ankle-lesson :is(button, input, select):focus-visible {
+  outline: 2px solid var(--ls-accent);
+  outline-offset: 2px;
+}
+
+.ankle-lesson h3,
+.ankle-lesson p {
+  display: block;
+  margin: 0;
+  padding: 0;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.ankle-lesson h3 {
+  margin-bottom: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ls-text);
+}
+
+.ankle-lesson p,
+.ankle-lesson small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ls-muted);
+  line-height: 1.45;
+}
+
+.ankle-lesson p {
+  margin-top: 8px;
+}
+
+.ankle-lesson .ls-title,
+.ankle-lesson .ls-zoom,
+.ankle-lesson .ls-heading,
+.ankle-lesson .ls-row,
+.ankle-lesson .ls-caption,
+.ankle-lesson .ls-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ankle-lesson .ls-title {
+  margin-bottom: 14px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ankle-lesson :is(.ls-title, .ls-zoom, .ls-note) svg {
+  flex: none;
+  color: var(--ls-accent);
+}
+
+.ankle-lesson .ls-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3px;
+  padding: 3px;
+  background: #0a121d;
+  border-radius: 10px;
+}
+
+.ankle-lesson .ls-tabs button {
+  padding-inline: 2px;
+  border-color: transparent;
+}
+
+.ankle-lesson .ls-tabs button[aria-pressed="false"] {
+  background: transparent;
+  color: var(--ls-muted);
+}
+
+.ankle-lesson .ls-block {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--ls-line);
+}
+
+.ankle-lesson .ls-heading {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.ankle-lesson .ls-heading h3 {
+  margin-bottom: 0;
+}
+
+.ankle-lesson .ls-reset {
+  min-height: 26px;
+  padding: 2px 4px;
+  border-color: transparent;
+  color: var(--ls-accent);
+  background: none;
+}
+
+.ankle-lesson .ls-scenarios {
+  display: grid;
+  gap: 6px;
+}
+
+.ankle-lesson .ls-scenarios button {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 9px 10px;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ankle-lesson .ls-scenarios button::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid #728698;
+}
+
+.ankle-lesson .ls-scenarios button[aria-pressed="true"]::before {
+  border-color: currentColor;
+  background: currentColor;
+  box-shadow: inset 0 0 0 3px var(--ls-tint);
+}
+
+.ankle-lesson .ls-scenarios small {
+  display: block;
+  margin-top: 2px;
+}
+
+.ankle-lesson .ls-row {
+  gap: 5px;
+}
+
+.ankle-lesson .ls-row .ls-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.ankle-lesson .ls-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ankle-lesson .ls-row .ls-play {
+  width: 42px;
+  border-color: transparent;
+  background: var(--ls-accent);
+  color: #0a2529;
+}
+
+.ankle-lesson .ls-row .ls-play:hover {
+  background: #76f2e7;
+}
+
+.ankle-lesson select {
+  margin-left: auto;
+  height: 36px;
+  min-width: 66px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ankle-lesson input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 24px;
+  padding: 0;
+}
+
+.ankle-lesson .ls-scrub {
+  position: relative;
+  padding-top: 6px;
+}
+
+.ankle-lesson .ls-scrub::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  height: 5px;
+  border-left: 2px solid #f5d16b;
+  pointer-events: none;
+}
+
+.ankle-lesson .ls-caption {
+  justify-content: space-between;
+  color: var(--ls-muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ankle-lesson .ls-caption span:last-child {
+  white-space: nowrap;
+}
+
+.ankle-lesson .ls-position {
+  display: block;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ankle-lesson .ls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.ankle-lesson .ls-grade {
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.ankle-lesson .ls-fibers {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 48px;
+}
+
+.ankle-lesson .ls-grade .ls-fibers {
+  max-height: 28px;
+}
+
+.ankle-lesson .ls-grade-label {
+  text-align: center;
+  margin: 6px 0;
+  font-weight: 500;
+}
+
+.ankle-lesson .ls-switch {
+  width: 100%;
+  justify-content: space-between;
+  min-height: 37px;
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 2px;
+  text-align: left;
+}
+
+.ankle-lesson .ls-switch span {
+  flex: none;
+  width: 32px;
+  border-radius: 20px;
+  padding: 3px;
+  background: #455668;
+}
+
+.ankle-lesson .ls-switch span::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ls-text);
+}
+
+.ankle-lesson .ls-switch[aria-checked="true"] span {
+  background: var(--ls-accent);
+}
+
+.ankle-lesson .ls-switch[aria-checked="true"] span::before {
+  transform: translateX(14px);
+  background: #103339;
+}
+
+.ankle-lesson .ls-phases {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--ls-muted);
+  font-size: 12px;
+}
+
+.ankle-lesson .ls-track {
+  position: relative;
+  height: 5px;
+  margin: 5px 0 2px;
+  border-radius: 5px;
+  background: #243446;
+}
+
+.ankle-lesson .ls-track span,
+.ankle-lesson .ls-track i {
+  position: absolute;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.ankle-lesson .ls-track i {
+  top: -3px;
+  width: 2px;
+  height: 11px;
+  background: white;
+  box-shadow: 0 0 0 1px #101925;
+}
+
+.ankle-lesson .ls-zoom {
+  margin-top: 16px;
+}
+
+.ankle-lesson .ls-samples {
+  padding: 0 9px;
+  border: 1px solid var(--ls-line);
+  background: #0c1520;
+  border-radius: 9px;
+}
+
+.ankle-lesson .ls-samples > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 105px;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 0;
+  font-size: 12px;
+}
+
+.ankle-lesson .ls-samples > div + div {
+  border-top: 1px solid var(--ls-line);
+}
+
+.ankle-lesson .ls-samples > div:last-child {
+  color: var(--ls-accent);
+}
+
+.ankle-lesson .ls-fast {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.ankle-lesson .ls-note {
+  align-items: flex-start;
+  padding-top: 6px;
+}
+
+.ankle-lesson .ls-note svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+}

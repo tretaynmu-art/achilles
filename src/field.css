@@ -1,0 +1,38 @@
+.app.in-field aside,.in-field .status,.in-field .stageTitle,.in-field .dock,.in-field .scrim{display:none}
+.in-field .space{top:86px;bottom:146px;height:auto}
+.field-intro{position:absolute;left:28px;top:24px;width:min(62%,670px);padding-right:44px}
+.field-intro h1{font-size:clamp(17px,1.8vw,25px);margin-top:7px;line-height:1.25;outline:none}
+.field-intro small{font-size:12px}
+.field-intro>button{position:absolute;top:0;right:0;width:38px;height:38px;border:1px solid var(--an-edge);background:var(--an-panel)}
+.field-pad{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:min(680px,95%);
+  background:#202820f7;border:1px solid var(--an-edge);border-radius:18px;
+  padding:15px 20px;line-height:1.5;font-size:14px;box-shadow:0 12px 30px #0003
+}
+.field-pad b{display:flex;align-items:center;color:var(--an-accent);margin-bottom:3px;gap:4px}
+.field-pad b svg{width:18px}
+.field-options{margin-top:12px;display:flex;gap:8px;align-items:center}
+.field-options :is(button,select){border-radius:9px;padding:8px 13px;font-size:13px;font-weight:650;min-height:40px;color:var(--an-text);border:1px solid var(--an-edge);background:var(--an-surface)}
+.field-options .field-primary{margin-left:auto;background:var(--an-accent);color:var(--an-accent-ink)}
+.field-options button:hover{filter:brightness(1.15)}
+.field-options select{flex:1;min-width:0}
+@media(max-width:660px){
+  .field-intro{top:16px;left:15px;width:calc(100% - 86px);padding-right:0}
+  .field-intro h1{font-size:16px}
+  .field-intro small{font-size:10px}
+  .field-intro>button{top:-8px;width:32px;height:32px}
+  .field-pad{font-size:12px;padding:12px;bottom:10px;max-height:36%;overflow:auto}
+  .field-options :is(select,button){padding-inline:7px;font-size:12px}
+  .in-field .space{top:115px;bottom:158px}
+  .in-field .toolbar{top:44%}
+}
+@media(max-height:590px) and (min-width:565px){
+  .field-intro,.field-pad{left:10px;width:39%;max-height:48%;overflow:auto;transform:none}
+  .field-pad{font-size:11px;bottom:6px;padding:7px 8px}
+  .field-intro{top:8px}
+  .field-intro h1{font-size:14px}
+  .field-options{margin-top:4px;gap:4px}
+  .field-options :is(select,button){padding:4px;font-size:11px;min-height:32px}
+  .in-field .space{top:44px;bottom:0;left:41%;width:55%}
+  .in-field .toolbar{right:80px;top:2px}
+}

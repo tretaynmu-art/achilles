@@ -1,0 +1,295 @@
+/* Keep these overrides independent of lazy component stylesheet order. */
+:root .app :is(.atlas-microscope-dialog, .motion-lab) {
+  --lab-spring: cubic-bezier(.22, 1.48, .36, 1);
+  --lab-shadow: 0 2px 4px #102e2805, 0 10px 32px #102e280c;
+  --lab-halo: color-mix(in srgb, var(--an-accent) 20%, transparent);
+  color: var(--an-text);
+  background: var(--an-bg);
+}
+
+:root[data-theme=dark] .app :is(.atlas-microscope-dialog, .motion-lab) {
+  --lab-shadow: 0 2px 5px #0001, 0 12px 32px #0003;
+}
+
+:root .app .atlas-microscope-dialog {
+  width: min(1120px, 100% - 24px);
+  overflow: auto;
+  border-color: var(--an-edge);
+  scrollbar-color: var(--an-edge) transparent;
+  box-shadow: 0 28px 96px #021b2066;
+}
+
+:root .app .atlas-microscope-dialog::backdrop {
+  background: rgb(7 22 26 / 60%);
+  backdrop-filter: blur(7px);
+}
+
+:root .app .atlas-microscope-dialog .guide-shell {
+  padding: clamp(12px, 2.5vw, 28px);
+  background: linear-gradient(135deg, var(--an-active), transparent 55%) top / 100% 320px no-repeat;
+}
+
+:root .app .atlas-microscope-dialog .guide-kicker { color: var(--an-accent); }
+:root .app .atlas-microscope-dialog .guide-close { border-radius: 50%; }
+:root .app .atlas-microscope-dialog .foot-lab-title h2 { letter-spacing: -.035em; }
+:root .app .atlas-microscope-dialog :is(.foot-lab, .foot-lab-grid) {
+  gap: clamp(14px, 2vw, 24px);
+}
+
+:root .app .atlas-microscope-dialog :is(.foot-lab-map, .foot-lab-result) {
+  background: var(--an-panel);
+  border: 1px solid var(--an-line);
+  border-radius: 20px;
+  padding: clamp(12px, 1.8vw, 22px);
+  box-shadow: var(--lab-shadow);
+}
+
+:root .app .atlas-microscope-dialog .foot-lab-result {
+  container: lab-result / inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+:root .app .atlas-microscope-dialog .foot-lab-context > p:first-child {
+  color: var(--an-accent);
+  letter-spacing: .04em;
+}
+
+:root .app .atlas-microscope-dialog .foot-lab-context h3 { scroll-margin-top: 20px; }
+:root .app .atlas-microscope-dialog .foot-lab-options {
+  padding-top: 14px;
+  border-top: 1px solid var(--an-line);
+  gap: 10px 16px;
+}
+
+:root .app .atlas-microscope-dialog .foot-map-view {
+  background: var(--an-surface);
+  border-color: var(--an-line);
+  padding: 12px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+:root .app .atlas-microscope-dialog .foot-map-view:focus-within {
+  border-color: var(--an-accent);
+  box-shadow: 0 0 0 3px var(--lab-halo);
+}
+
+:root .app .atlas-microscope-dialog .foot-map button.foot-map-pin {
+  background: transparent;
+  box-shadow: none;
+}
+
+:root .app .atlas-microscope-dialog .foot-map button.foot-map-pin > span {
+  background: var(--an-panel);
+  color: var(--an-text);
+  border-color: var(--an-accent);
+  box-shadow: 0 1px 5px #001c2599;
+  transition: scale .32s var(--lab-spring), box-shadow .22s, background-color .18s, color .18s;
+}
+
+:root .app .atlas-microscope-dialog .foot-map button.foot-map-pin[aria-pressed=true] > span {
+  background: var(--an-accent);
+  color: var(--an-accent-ink);
+  box-shadow: 0 0 0 2px var(--an-panel), 0 0 0 6px var(--lab-halo);
+  scale: 1.1;
+  animation: none;
+}
+
+:root .app .atlas-microscope-dialog .foot-map-actions { margin-top: 12px; }
+:root .app .atlas-microscope-dialog .foot-map-actions button { flex: 1 1 auto; }
+:root .app .atlas-microscope-dialog .foot-map-actions span {
+  transition: translate .32s var(--lab-spring);
+}
+
+:root .app .atlas-microscope-dialog .foot-plates figure {
+  border-radius: 16px;
+  padding: 9px;
+  background: var(--an-bg);
+  border-color: var(--an-line);
+}
+
+:root .app .atlas-microscope-dialog .foot-plates figure:nth-child(2) {
+  border-color: color-mix(in srgb, var(--an-lilac) 42%, var(--an-line));
+}
+
+:root .app .atlas-microscope-dialog .foot-lab-detail {
+  padding: 14px 16px;
+  border-radius: 4px 14px 14px 4px;
+  background: var(--an-surface);
+  border-color: var(--an-accent);
+}
+
+:root .app .atlas-microscope-dialog .foot-lab-detail p { margin-top: 5px; }
+
+/* Preserve the original stage, diagram and legend palette. */
+:root .app .motion-lab {
+  container: movement / inline-size;
+  padding: clamp(10px, 2vw, 22px);
+  border: 1px solid var(--an-line);
+  border-radius: 22px;
+  box-shadow: var(--lab-shadow);
+}
+
+:root .app .motion-lab .ml-stage {
+  color: #f6f0e2;
+  box-shadow: 0 8px 20px #06190c20;
+}
+
+:root .app .motion-lab .ml-switch {
+  padding: 5px;
+  gap: 5px;
+  background: var(--an-surface);
+  border: 1px solid var(--an-line);
+  border-radius: 17px;
+}
+
+:root .app .motion-lab .ml-controls {
+  background: var(--an-panel);
+  border: 1px solid var(--an-line);
+  border-radius: 18px;
+  padding: clamp(12px, 2.2cqw, 22px);
+  box-shadow: var(--lab-shadow);
+}
+
+:root .app .motion-lab .ml-controls small { color: var(--an-accent); }
+:root .app .motion-lab .ml-reading strong { overflow-wrap: anywhere; }
+:root .app .motion-lab .ml-reading b {
+  min-width: 3ch;
+  text-align: center;
+  padding: 5px 9px;
+  border-radius: 12px;
+  color: var(--an-accent);
+  background: var(--an-active);
+  font-size: clamp(24px, 3.5cqw, 32px);
+  transition: scale .3s var(--lab-spring), box-shadow .2s;
+}
+
+:root .app .motion-lab input[type=range] { accent-color: var(--an-accent); }
+:root .app .motion-lab .ml-controls:has(input:is(:active, :focus-visible)) .ml-reading b {
+  scale: 1.06;
+  box-shadow: 0 0 0 4px var(--lab-halo);
+}
+
+:root .app .motion-lab .ml-caption {
+  padding-top: 14px;
+  border-top: 1px solid var(--an-line);
+}
+
+/* Interaction states shared by both instruments. */
+:root .app :is(.atlas-microscope-dialog, .motion-lab) a {
+  color: var(--an-accent);
+  text-underline-offset: .22em;
+  transition: text-underline-offset .2s;
+}
+
+:root .app :is(.atlas-microscope-dialog, .motion-lab) a:hover {
+  text-underline-offset: .34em;
+  text-decoration: underline;
+}
+
+:root .app :is(.atlas-microscope-dialog, .motion-lab) :is(button, input, a, h3):focus-visible {
+  outline: 2px solid var(--an-focus);
+  outline-offset: 3px;
+}
+
+:root .app :is(.atlas-microscope-dialog, .motion-lab) button:not(.foot-map-pin) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--an-text);
+  background: var(--an-surface);
+  border-color: var(--an-edge);
+  transition: translate .32s var(--lab-spring), scale .28s var(--lab-spring),
+    box-shadow .2s, background-color .18s, border-color .18s, color .18s;
+}
+
+:root .app .atlas-microscope-dialog :is(.foot-lab-options, .foot-map-actions) button {
+  padding: 8px 13px;
+  border-radius: 12px;
+}
+
+:root .app .motion-lab .ml-switch button { background: transparent; border-color: transparent; }
+:root .app .motion-lab .ml-ends button { background: transparent; color: var(--an-accent); }
+
+@media (hover: hover) {
+  :root .app :is(.atlas-microscope-dialog, .motion-lab) button:not(.foot-map-pin):hover {
+    translate: 0 -2px;
+    background: var(--an-active);
+    border-color: var(--an-accent);
+    color: var(--an-accent);
+    box-shadow: 0 4px 10px var(--lab-halo);
+  }
+  :root .app .atlas-microscope-dialog .foot-map button.foot-map-pin:hover > span { scale: 1.2; }
+  :root .app .atlas-microscope-dialog .foot-map-actions button:hover span { translate: 3px 0; }
+  :root .app .atlas-microscope-dialog .foot-map-actions button.foot-jump:hover span { translate: 0 3px; }
+}
+
+:root .app .atlas-microscope-dialog .foot-lab-options button[aria-pressed=true],
+:root .app .motion-lab .ml-switch button[aria-pressed=true],
+:root .app .motion-lab .ml-actions button:first-child {
+  color: var(--an-accent-ink);
+  background: var(--an-accent);
+  border-color: var(--an-accent);
+  box-shadow: 0 3px 10px var(--lab-halo);
+}
+
+:root .app :is(.atlas-microscope-dialog, .motion-lab) button:not(.foot-map-pin):active {
+  translate: 0 0;
+  scale: .96;
+  transition-duration: 80ms;
+}
+
+@container lab-result (max-width: 470px) {
+  :root .app .atlas-microscope-dialog :is(.foot-lab-options, .foot-plates--compare) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .app .atlas-microscope-dialog .foot-lab-options [role=group] button { flex: 1 1 auto; }
+}
+
+@container movement (max-width: 360px) {
+  :root .app .motion-lab .ml-switch { flex-direction: column; }
+  :root .app .motion-lab :is(.ml-actions, .ml-key) { flex-wrap: wrap; gap: 6px; }
+  :root .app .motion-lab .ml-actions button { flex: 1 1 100px; }
+}
+
+@media (max-width: 480px) {
+  :root .app .atlas-microscope-dialog { width: calc(100% - 12px); }
+  :root .app .atlas-microscope-dialog .guide-shell { padding: 10px; }
+  :root .app .atlas-microscope-dialog .foot-lab-title h2 { font-size: 22px; }
+}
+
+@keyframes tissue-ui-enter {
+  from { opacity: 0; translate: 0 9px; scale: .985; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root .app .atlas-microscope-dialog[open] .foot-lab-map,
+  :root .app .atlas-microscope-dialog[open] .foot-lab-result,
+  :root .app .atlas-microscope-dialog .foot-plates figure:nth-child(2),
+  :root .app .motion-lab :is(.ml-stage, .ml-controls) {
+    animation: tissue-ui-enter .36s cubic-bezier(.2, .95, .34, 1.12) backwards;
+  }
+  :root .app .atlas-microscope-dialog[open] .foot-lab-result,
+  :root .app .motion-lab .ml-controls { animation-delay: 55ms; }
+}
+
+/* Include animations supplied by the lazy-loaded map and plate styles. */
+[data-motion=reduce] :is(.atlas-microscope-dialog, .motion-lab),
+[data-motion=reduce] :is(.atlas-microscope-dialog, .motion-lab) * {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+  translate: none !important;
+  scale: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.atlas-microscope-dialog, .motion-lab),
+  :is(.atlas-microscope-dialog, .motion-lab) * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+    translate: none !important;
+    scale: none !important;
+  }
+}

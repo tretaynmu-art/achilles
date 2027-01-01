@@ -1,0 +1,52 @@
+.ankleQuiz {
+  --sage: #bcdaa9;
+  color: #f6f0e2;
+  background: #20231d;
+  width: min(100%, 640px);
+  margin: auto;
+  padding: clamp(14px, 4vw, 28px);
+  overflow: auto;
+  min-height: 0;
+  line-height: 1.5;
+  text-align: left;
+  border-radius: 14px;
+}
+.ankleQuiz .aqMeta, .ankleQuiz .aqMeta span, .ankleQuiz .aqTrack, .ankleQuiz .aqActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.ankleQuiz .aqMeta {justify-content: space-between; font-size: 13px; color: #d3d9ca}
+.ankleQuiz .aqMeta svg {color: #e6c991; width: 16px}
+.ankleQuiz .aqTrack {margin: 14px 0 22px; gap: 5px}
+.ankleQuiz .aqTrack i {flex: 1; background: #444c40; height: 5px; border-radius: 5px}
+.ankleQuiz .aqTrack .aqCurrent {box-shadow: inset 0 0 0 1px var(--sage)}
+.ankleQuiz .aqTrack .aqRight {background: var(--sage)}
+.ankleQuiz .aqTrack .aqWrong {background: #eea48b}
+.ankleQuiz .aqLabel {font-size: 12px; font-weight: 750; color: var(--sage); letter-spacing: .06em; text-transform: uppercase}
+.ankleQuiz .aqTitle {font-size: clamp(18px, 3vw, 23px); font-weight: 750; line-height: 1.32; margin: 7px 0 20px; text-wrap: pretty}
+.ankleQuiz .aqOptions {display: grid; gap: 8px}
+.ankleQuiz .aqOptions button, .ankleQuiz .aqActions button {
+  display: flex; align-items: center; gap: 11px; padding: 11px 14px;
+  background: #2b3028; border: 1px solid #495245; border-radius: 12px;
+  color: inherit; font-size: 14px; font-weight: 600; min-height: 44px;
+  white-space: normal; text-align: left; height: auto;
+}
+.ankleQuiz .aqOptions button {justify-content: flex-start}
+.ankleQuiz .aqOptions button span {display: grid; place-items: center; background: #ffffff10; border-radius: 8px; width: 28px; height: 28px; flex: none; font-size: 12px}
+.ankleQuiz .aqOptions button:disabled {opacity: 1; cursor: default}
+.ankleQuiz .aqOptions .aqRight {border-color: #9dc78b; color: #d4efc6; background: #33452e}
+.ankleQuiz .aqOptions .aqWrong {border-color: #c9846c; color: #ffcebd; background: #46312a}
+.ankleQuiz button:enabled:hover {border-color: var(--sage); filter: brightness(1.1)}
+.ankleQuiz .aqNote {margin-top: 18px; padding-left: 14px; border-left: 3px solid #829775; color: #d4d9ce; font-size: 14px}
+.ankleQuiz .aqNote strong {display: block; color: #f6f0e2; margin-bottom: 4px}
+.ankleQuiz .aqActions {margin-top: 20px; justify-content: space-between}
+.ankleQuiz .aqActions .aqPrimary {background: var(--sage); color: #1c2918; margin-left: auto; font-weight: 800}
+.ankleQuiz .aq-field{margin-top:18px;min-height:42px;width:100%;padding:10px 12px;color:var(--sage);background:#303e2b;font-size:13px;font-weight:700}
+.ankleQuiz .aq-field svg:last-child{margin-left:auto}
+.app .guide-dialog .ankleQuiz .aqOptions button:disabled:hover:not(.aqRight,.aqWrong){color:inherit;background:#2b3028;border-color:#495245}
+@media (max-width: 480px) {
+  .ankleQuiz .aqActions button {width: 100%}
+  .ankleQuiz .aqOptions button {padding: 9px}
+}

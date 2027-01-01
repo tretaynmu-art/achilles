@@ -1,0 +1,177 @@
+.guide-dialog.workshop{width:min(1024px,calc(100% - 20px));overflow:auto}
+.app .atlas-manual{width:min(640px,calc(100% - 20px));font-size:14px}
+.app .atlas-manual p{margin-block:12px}
+.atlas-manual .offline-box{padding:16px;border:1px solid var(--an-edge);border-radius:16px;background:var(--an-bg)}
+.atlas-manual h3{display:flex;align-items:center;gap:8px;font-size:16px}
+.atlas-manual .offline-box button{padding:12px;background:var(--an-accent);color:var(--an-accent-ink);font-weight:750}
+.atlas-manual .offline-box [role=status]:not(:empty){margin-top:12px;line-height:1.55}
+.atlas-manual .guide-head{position:relative}
+.guide-dialog.workshop[aria-label="Практикум"]{width:min(720px,calc(100% - 20px))}
+.workshop .guide-head{gap:12px;margin-bottom:16px;align-items:center}
+.workshop .motion-lab{border-radius:16px}
+.workshop .motion-lab a{white-space:nowrap}
+.workshop .guide-close{flex-shrink:0}
+.card .tissue-links{display:flex;flex-wrap:wrap;gap:2px 12px;margin:6px 0}
+.card .tissue-links button{display:inline-flex;align-items:center;gap:6px;padding:4px 0;min-height:34px;font-size:12px;font-weight:700;color:var(--an-accent)}
+.card .tissue-links svg{width:16px;height:16px}
+.card .tissue-links button:hover{text-decoration:underline}
+.app .stage .card{width:min(338px,calc(100% - 90px));padding:18px 20px;border-color:#637160;box-shadow:0 12px 42px #05090760}
+.app .stage .card:not(.guide){padding-top:12px}
+.card-title{display:flex;align-items:center;justify-content:space-between;margin-right:28px}
+.part-bookmark{width:34px;height:34px;margin:-5px 0 0;color:var(--an-muted)}
+.part-bookmark[aria-pressed=true]{color:var(--an-accent)}
+.stage .card :is(h3,p){margin-block:7px}
+.app .card-reference :is(a,summary){color:var(--an-accent)}
+.app .actions{gap:7px}
+.app .actions>button:not(.icon){padding:10px 12px}
+.app .actions>button:first-child,.app>header .tour,.app .dock .active{
+  background:var(--an-accent);color:var(--an-accent-ink);box-shadow:none;border-color:transparent
+}
+.app .actions>button:first-child:hover,.app>header .tour:hover,.app .dock .active:hover{background:#d7eec5;color:#182215}
+.app>header .tour{min-height:40px;border-radius:10px}
+.app>header .logo{margin-right:clamp(6px,1vw,22px);gap:9px}
+.app>header .logo svg{width:31px;height:33px}
+.app .atlas-menu-trigger{min-height:40px;border-color:#566152;border-radius:10px}
+.atlas-menu{gap:12px}
+.atlas-current{font-size:13px;font-weight:600}
+.app .quick-study{display:flex;align-items:center;gap:clamp(4px,.75vw,16px);padding-right:clamp(8px,1vw,22px);margin-right:8px;border-right:1px solid var(--an-line)}
+.quick-study button{min-height:38px;padding:0 10px;font-size:13px;font-weight:640;color:var(--an-text)}
+.quick-study button svg{color:var(--an-accent)}
+.app .quick-study button:hover{background:var(--an-surface);color:var(--an-accent)}
+.app .heading{padding:14px 14px 12px 20px}
+.app .heading span{font-size:16px}
+.catalog-tools,.saved-header{display:flex;align-items:center;gap:8px;margin:0 16px 10px}
+.catalog-tools .search{margin:0;flex:1;min-width:0;border-color:#545e51;padding:0 10px}
+.search kbd{
+  display:grid;place-items:center;flex-shrink:0;width:19px;height:21px;border-radius:5px;border:1px solid var(--an-line);
+  color:var(--an-muted);font:500 12px monospace
+}
+.saved-toggle{position:relative;width:40px;height:40px;border:1px solid #545e51;color:var(--an-muted);border-radius:10px}
+.saved-toggle[aria-pressed=true]{background:var(--an-active);color:var(--an-accent);border-color:var(--an-accent)}
+.saved-toggle b{position:absolute;top:-6px;right:-5px;line-height:16px;min-width:16px;padding:0 3px;font-size:10px;border-radius:6px;background:var(--an-accent);color:var(--an-accent-ink)}
+.saved-header{justify-content:space-between;padding:10px 0;font-size:13px}
+.saved-header button{color:var(--an-accent)}
+.saved-empty{padding:0 16px;font-size:13px}
+.app .layer{margin-inline:13px;border-color:#ffffff12}
+.app .layer:hover{background:#ffffff04}
+.app .row>button:first-child{height:clamp(46px,6.1vh,62px);gap:13px;padding:0 3px}
+.row .organ{
+  height:clamp(36px,4.7vh,46px);width:auto;aspect-ratio:1;border-radius:10px;
+  background:radial-gradient(circle,#414a3e,#2a302a);border:1px solid #ffffff0f;object-fit:contain;filter:saturate(1.15)
+}
+.app .row>button:first-child svg:not(.organ){margin-left:auto;margin-right:7px;opacity:.65}
+.app .layer-info{font-size:9px;letter-spacing:.03em;color:var(--an-muted)}
+.app .row .icon:not(.on){opacity:.6}
+.app .switch{margin:6px 16px}
+.app .switch span:before{transition:transform .18s ease-out}
+.app .graphics{margin:4px 15px 8px;padding:8px 6px}
+.graphics summary{display:flex;align-items:center;gap:13px;color:var(--an-muted);min-height:34px}
+.graphics summary::-webkit-details-marker{display:none}
+.graphics summary svg{width:18px;height:18px}
+.graphics summary svg:last-child{margin-left:auto;width:15px}
+.graphics[open] summary svg:last-child{transform:rotate(180deg)}
+.graphics select{background:var(--an-bg);color:var(--an-text)}
+.app .stageTitle h1{letter-spacing:-.7px;font-size:clamp(22px,1.9vw,29px);font-weight:760}
+.app .subtitle b{border:1px solid #89a376;background:#31462e;font-size:11px}
+.app .subtitle i{background:var(--an-edge)}
+.app .orient{z-index:2}
+.app .atlas-nav button:disabled{opacity:.55;cursor:progress}
+.stage.exploded:not(:has(.card)) .space{top:12px;bottom:140px;height:auto}
+.stage:has(.card:not(.guide,.micro)) .stageTitle>div:last-child{padding:9px 13px;background:#141915d4;backdrop-filter:blur(10px);border-radius:11px}
+.app .stage .card:not(.guide){max-height:calc(100% - 155px)}
+.app .card>.icon[aria-label="Закрыть карточку"]{position:sticky;float:right;top:0;z-index:1;margin:-5px -13px 0 0;background:var(--an-panel)}
+.app .card .card-title{margin-right:0}
+.app .loading progress{border:0;height:4px;width:144px;border-radius:4px;overflow:hidden}
+.app .dock,.app .toolbar,.app .explode-controls,.quiz-resume{
+  background:#232b24f5;box-shadow:0 6px 24px #060e0838,inset 0 1px #ffffff08;border:1px solid #515e50
+}
+.app .dock{border-radius:17px;padding:6px;gap:3px}
+.app .dock button{border-radius:11px;padding:13px clamp(10px,1.2vw,20px)}
+.app .toolbar{border-radius:15px}
+.app .toolbar .icon:hover,.app .dock button:not(.active):hover{background:#ffffff0b;color:var(--an-text)}
+.app .loading{display:grid;place-items:center;gap:14px;min-width:180px;max-width:320px;font-size:14px;text-align:center;padding:16px}
+.loading svg{width:32px;height:32px}
+.loading button{background:var(--an-active);padding:10px}
+.loading button svg{width:18px;height:18px}
+.app .loading>svg{animation:atlas-breathe 1.2s ease-in-out infinite alternate}
+@keyframes atlas-breathe{to{opacity:.35;transform:translateY(-4px)}}
+.quiz-resume{position:absolute;left:28px;top:104px;min-height:38px;padding:0 12px;font-size:13px;font-weight:750;color:var(--an-accent)}
+.quiz-resume:hover{background:var(--an-active)}
+.bone-guide .line{justify-content:flex-start;gap:12px;padding:14px 10px;border-radius:10px}
+.bone-guide .line svg{margin-left:auto}
+.bone-guide .line span{width:12px;height:12px;border-radius:50%}
+.app .bone-guide .line[aria-pressed=true]{background:var(--an-surface);color:var(--an-text)}
+.bone-guide a{font-size:12px}
+.explode-controls{
+  position:absolute;display:flex;align-items:center;gap:5px;left:50%;transform:translateX(-50%);bottom:116px;
+  max-width:calc(100% - 22px);padding:3px 14px 3px 4px;border-radius:13px
+}
+.explode-controls input{height:34px;width:clamp(96px,16vw,230px);min-width:38px;accent-color:var(--an-accent);cursor:pointer}
+.explode-controls button{color:var(--an-accent);width:36px;height:36px;flex-shrink:0}
+.explode-controls b{min-width:40px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.bone-select{display:none}
+.bone-select select{background:var(--an-surface);border:1px solid var(--an-line);border-radius:8px;max-width:32vw;height:34px;font-size:12px}
+@media(max-width:1020px){
+  .app .quick-study{gap:2px;padding-right:6px;margin-right:0}
+  .quick-study button{font-size:12px;padding:0 7px;gap:5px}
+  .app .dock button{padding:12px 10px;gap:6px}
+}
+@media(max-width:940px){
+  .app .quick-study{display:none}
+}
+@media(max-width:860px){
+  .bone-select{display:block}
+  .app .catalog-tools .search input{font-size:16px}
+  .app .catalog-tools kbd{display:none}
+}
+@media(max-width:660px){
+  .app>header .logo{margin-right:0;gap:6px}
+  .app>header .logo svg{width:26px;height:28px}
+  .app .atlas-menu-trigger{min-height:42px}
+  .atlas-menu{gap:6px}
+  .atlas-current{font-size:11px}
+  .app .stageTitle h1{font-size:clamp(15px,4.5vw,19px);letter-spacing:-.4px}
+  .app .stage .card{bottom:106px;right:9px;width:calc(100% - 18px);max-width:100%;max-height:min(41%,360px);padding:14px 16px}
+  .app .stage .card:not(.guide){max-height:min(41%,360px)}
+  .stage:has(.card:not(.guide,.micro)) .stageTitle>div:last-child{padding:5px 8px}
+  .stage:has(.card:not(.guide,.micro)) .toolbar{top:28%}
+  .stage.exploded:not(:has(.card)) .space{top:60px;bottom:130px}
+  .app .dock{width:min(96%,440px);gap:1px;padding:4px}
+  .app .dock button{flex:1;min-width:0;font-size:clamp(10px,2.85vw,12px);gap:4px;padding:10px 0}
+  .app .dock button:first-child{flex:1.13}
+  .app .toolbar{right:7px}
+  .app .toolbar .icon{width:34px;height:35px}
+  .quiz-resume{top:73px;left:14px;min-height:34px;font-size:12px}
+  .explode-controls{bottom:110px;gap:2px;padding-right:8px}
+  .explode-controls input{width:24vw}
+  .explode-controls button{width:30px}
+  .explode-controls b{min-width:33px;font-size:11px}
+  .workshop .guide-shell{padding:12px}
+  .workshop .guide-head{margin-bottom:10px}
+}
+@media(min-width:661px) and (max-width:1050px){
+  .app .stage .card{width:290px;right:58px;padding-inline:14px}
+}
+@media(max-width:375px){
+  .atlas-current{display:none}
+  .app .stage .card .actions>button{padding:9px 7px;font-size:11px}
+}
+@media(max-height:590px){
+  .app .dock{bottom:6px}
+  .app .stage .card,.app .stage .card:not(.guide){bottom:70px;max-height:calc(100% - 110px);width:min(43%,310px);right:10px}
+  .app .toolbar{top:18px;right:96px;transform:none}
+  .app .stage .explode-controls{bottom:66px}
+  .app .stage .stageTitle h1{font-size:16px}
+  .app .toolbar .icon{width:30px;height:30px}
+  .app .stageTitle{top:12px}
+  .quiz-resume{top:65px;left:14px}
+  .stage.exploded:not(:has(.card)) .space{top:28px;bottom:104px}
+  .stage:has(.card:not(.guide,.micro)) .toolbar{top:8px}
+}
+@media(max-height:590px) and (max-width:600px){
+  .app .toolbar{top:62px;right:14px}
+  .app .orient{top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .app .loading>svg{animation:none}
+}
