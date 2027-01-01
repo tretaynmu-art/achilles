@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#eef4f5"/>
+  <script>
+    try {
+      if (localStorage.getItem('atlas.theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      if (localStorage.getItem('atlas.motion') === 'reduce') document.documentElement.dataset.motion = 'reduce'
+    } catch {}
+  </script>
+  <style>body{margin:0;background:#eef4f5}html[data-theme=dark] body{background:#141815}</style>
+  <meta name="description" content="Интерактивный 3D-атлас левого голеностопа: кости и связки, движения стопы, учебные срезы, микроскоп и практикум по анатомии."/>
+  <link rel="icon" href="/mark.svg"/>
+  <link rel="preload" href="/ankle.glb" as="fetch" crossorigin/>
+  <title>Анатомика — голеностопный сустав в 3D</title>
+</head>
+<body>
+  <noscript>Для просмотра интерактивного атласа включите JavaScript.</noscript>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
